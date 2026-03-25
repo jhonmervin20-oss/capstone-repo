@@ -1,0 +1,244 @@
+/* --- GLOBAL VARIABLES & RESET --- */
+:root {
+    --primary-orange: #d38b5d; 
+    --primary-hover: #e59a6d;
+    --dark-brown: #1a1614;      
+    --glass-brown: rgba(26, 22, 20, 0.9); 
+    --sidebar-hover: #2a2421;
+    --text-light: #f4f4f4;
+    --white: #ffffff;
+    --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --- UNIFIED SCROLLBAR (MATCHES LOGIN) --- */
+/* Firefox Support */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: var(--primary-orange) transparent;
+}
+
+/* Webkit (Chrome, Safari, Edge) Support */
+::-webkit-scrollbar {
+    width: 5px; /* Thin profile */
+    height: 5px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary-orange);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-hover);
+}
+
+/* --- BASE RESET --- */
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: 'Inter', 'Segoe UI', sans-serif; 
+}
+
+body { 
+    display: flex; 
+    background-color: var(--primary-orange); 
+    min-height: 100vh; 
+    overflow-x: hidden; 
+}
+
+/* --- SIDEBAR --- */
+.sidebar { 
+    width: 260px; 
+    background-color: var(--dark-brown); 
+    color: var(--text-light); 
+    display: flex; 
+    flex-direction: column; 
+    position: fixed; 
+    height: 100vh; 
+    z-index: 100; 
+}
+
+.sidebar-header { 
+    padding: 20px; 
+    display: flex; 
+    justify-content: center; 
+    align-items: center; 
+    border-bottom: 1px solid var(--sidebar-hover); 
+    min-height: 90px; 
+}
+
+.form-logo { 
+    max-width: 45%; 
+    height: auto; 
+    object-fit: contain; 
+    filter: brightness(0) invert(1); 
+}
+
+/* The area where the scrollbar will appear in the sidebar */
+.nav-container { 
+    overflow-y: auto; 
+    flex: 1; 
+    padding-bottom: 20px; 
+}
+
+.nav-section { 
+    padding: 20px 20px 8px; 
+    font-size: 0.7rem; 
+    text-transform: uppercase; 
+    letter-spacing: 1.5px; 
+    color: #8c7e7a; 
+    font-weight: 700; 
+}
+
+.nav-item { 
+    padding: 12px 25px; 
+    display: flex; 
+    align-items: center; 
+    text-decoration: none; 
+    color: var(--text-light); 
+    transition: var(--transition); 
+    font-size: 0.95rem; 
+}
+
+.nav-item:hover, .nav-item.active { 
+    background-color: var(--sidebar-hover); 
+    color: var(--primary-orange); 
+}
+
+.nav-item i { width: 30px; font-size: 1.1rem; opacity: 0.8; color: var(--primary-orange); }
+
+/* --- MAIN LAYOUT & TOP BAR --- */
+.main-content { 
+    margin-left: 260px; 
+    flex: 1; 
+    display: flex; 
+    flex-direction: column; 
+    width: calc(100% - 260px); 
+    /* Allows the main page content to scroll with the custom bar */
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.top-bar { 
+    height: 70px; 
+    background: var(--dark-brown); 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+    padding: 0 30px; 
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03); 
+    position: sticky; 
+    top: 0; 
+    z-index: 10; 
+}
+
+.nav-title { font-weight: 800; color: var(--white); letter-spacing: 1px; }
+
+.profile-section { display: flex; align-items: center; gap: 20px; }
+
+.profile-dropdown { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+
+.user-info { text-align: right; line-height: 1.2; }
+.user-info p { font-size: 0.9rem; font-weight: 700; color: var(--white); margin: 0; }
+.user-info span { font-size: 0.75rem; color: var(--primary-orange); }
+
+.logout-btn { 
+    color: #ef4444; 
+    text-decoration: none; 
+    font-weight: 700; 
+    font-size: 0.85rem; 
+    padding: 8px 16px; 
+    border-radius: 6px; 
+    background: #fef2f2; 
+    transition: 0.3s; 
+    display: flex; 
+    align-items: center; 
+    gap: 8px; 
+}
+.logout-btn:hover { background: #ef4444; color: white; }
+
+/* --- DASHBOARD SPECIFIC --- */
+.dashboard-view, .content-area { padding: 30px; }
+
+.welcome-banner { 
+    background: var(--dark-brown); 
+    color: var(--text-light); 
+    padding: 40px; 
+    border-radius: 12px; 
+    margin-bottom: 30px; 
+    box-shadow: 0 10px 20px rgba(211, 139, 93, 0.2); 
+}
+
+.stats-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); 
+    gap: 20px; 
+    margin-bottom: 30px; 
+}
+
+.stat-card { 
+    background: var(--dark-brown); 
+    padding: 25px; 
+    border-radius: 12px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+}
+.stat-card i { font-size: 2rem; color: var(--primary-orange); opacity: 0.7; }
+.stat-val { font-size: 1.8rem; font-weight: 800; color: var(--white); }
+.stat-label { color: var(--white); font-size: 0.9rem; font-weight: 500; }
+
+/* --- TABLES & MANAGEMENT --- */
+.page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+
+.btn-add { 
+    background: #22c55e; 
+    color: white; 
+    padding: 12px 20px; 
+    border-radius: 8px; 
+    border: none; 
+    cursor: pointer; 
+    font-weight: 700; 
+    display: flex; 
+    align-items: center; 
+    gap: 8px; 
+}
+
+.table-container { 
+    background: white; 
+    border-radius: 12px; 
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05); 
+    overflow-x: auto; /* Handles horizontal scroll on tables if needed */
+}
+
+table { width: 100%; border-collapse: collapse; }
+th { background: #fcfaf9; padding: 18px 25px; font-size: 0.75rem; text-transform: uppercase; color: #8c7e7a; text-align: left; }
+td { padding: 20px 25px; border-bottom: 1px solid #f8f8f8; font-size: 0.9rem; }
+
+/* --- MODALS --- */
+.modal { 
+    display: none; 
+    position: fixed; 
+    z-index: 1000; 
+    left: 0; top: 0; 
+    width: 100%; height: 100%; 
+    background: rgba(0,0,0,0.4); 
+    backdrop-filter: blur(6px); 
+    align-items: center; 
+    justify-content: center; 
+}
+
+.modal-content { 
+    background: white; 
+    padding: 35px; 
+    border-radius: 20px; 
+    width: 550px; 
+    max-width: 90%;
+    max-height: 90vh; /* Safety for small screens */
+    overflow-y: auto; /* Uses the orange scrollbar if form is long */
+}
