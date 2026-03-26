@@ -147,21 +147,44 @@ body {
 .user-info p { font-size: 0.9rem; font-weight: 700; color: var(--white); margin: 0; }
 .user-info span { font-size: 0.75rem; color: var(--primary-orange); }
 
-.logout-btn { 
-    color: #ef4444; 
-    text-decoration: none; 
-    font-weight: 700; 
-    font-size: 0.85rem; 
-    padding: 8px 16px; 
-    border-radius: 6px; 
-    background: #fef2f2; 
-    transition: 0.3s; 
-    display: flex; 
-    align-items: center; 
-    gap: 8px; 
+/* --- SIDEBAR FOOTER --- */
+.sidebar-footer {
+    margin-top: auto; /* Keeps it at the bottom */
+    padding-bottom: 20px; /* Space from the very edge of the screen */
+    border-top: 1px solid var(--sidebar-hover); /* Optional subtle divider */
 }
-.logout-btn:hover { background: #ef4444; color: white; }
 
+.signout-btn {
+    display: flex;
+    align-items: center;
+    padding: 12px 25px; /* EXACT match to your .nav-item padding */
+    text-decoration: none;
+    color: var(--text-light); /* Start with same color as others */
+    transition: var(--transition);
+    font-size: 0.95rem;
+}
+
+.signout-btn i {
+    width: 30px; /* EXACT match to your .nav-item i width */
+    font-size: 1.1rem;
+    color: var(--primary-orange); /* Match the orange icons above */
+    display: flex;
+    align-items: center;
+}
+
+.signout-btn span {
+    color: var(--text-light); /* Keeps text consistent */
+}
+
+/* Hover Effect */
+.signout-btn:hover {
+    background-color: var(--sidebar-hover);
+}
+
+.signout-btn:hover span, 
+.signout-btn:hover i {
+    color: #ff6b6b; /* Changes to a soft red only when hovering */
+}
 /* --- DASHBOARD SPECIFIC --- */
 .dashboard-view, .content-area { padding: 30px; }
 

@@ -5,7 +5,7 @@ if ($_SESSION['role'] !== 'Admin') {
     header("Location: /capstone/login/login_register.php"); 
     exit();
 }
-include "../connection.php"; 
+include "../../connection.php";; 
 
 // Check if user is logged in, otherwise default to Admin
 $firstname = $_SESSION['firstname'] ?? "Admin";
@@ -28,43 +28,65 @@ $total_employees = mysqli_fetch_assoc($emp_q)['total'] ?? 0;
 
 <nav class="sidebar">
     <div class="sidebar-header">
-        <img src="../assets/logo.png" alt="OPO" class="form-logo">
+        <!-- Path updated to point to assets from dashboard/admin -->
+        <img src="../../assets/logo.png" alt="OPO Logo" class="form-logo">
     </div>
+
     <div class="nav-container">
-        <a href="dashboard.php" class="nav-item"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+        <a href="dashboard.php" class="nav-item active">
+            <i class="fa-solid fa-chart-line"></i> <span>Dashboard</span>
+        </a>
         
         <div class="nav-section">Management</div>
-        <a href="users.php" class="nav-item"><i class="fa-solid fa-user-shield"></i> User</a>
-        <a href="manage_employee.php" class="nav-item"><i class="fa-solid fa-users-gear"></i> Employee</a>
-        <a href="#" class="nav-item"><i class="fa-solid fa-calendar-check"></i> Reservation</a>
-        <a href="#" class="nav-item"><i class="fa-solid fa-cart-shopping"></i> POS</a>
-        <a href="#" class="nav-item"><i class="fa-solid fa-boxes-stacked"></i> Inventory</a>
-        <a href="#" class="nav-item"><i class="fa-solid fa-menu"></i> Menu</a>
+        <a href="user_management.php" class="nav-item">
+            <i class="fa-solid fa-user-shield"></i> <span>User</span>
+        </a>
+        <a href="manage_employee.php" class="nav-item">
+            <i class="fa-solid fa-users-gear"></i> <span>Employee</span>
+        </a>
+        <a href="reservation_management.php" class="nav-item">
+            <i class="fa-solid fa-calendar-check"></i> <span>Reservation</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fa-solid fa-utensils"></i> <span>Menu</span>
+        </a>
         
         <div class="nav-section">Operations</div>
-        <a href="#" class="nav-item"><i class="fa-solid fa-clock"></i> Attendance</a>
-        <a href="#" class="nav-item"><i class="fa-solid fa-calendar-week"></i> Schedule</a>
-        <a href="#" class="nav-item"><i class="fa-solid fa-money-check-dollar"></i> Payroll</a>
+        <a href="#" class="nav-item">
+            <i class="fa-solid fa-clock"></i> <span>Attendance</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fa-solid fa-calendar-week"></i> <span>Schedule</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fa-solid fa-money-check-dollar"></i> <span>Payroll</span>
+        </a>
     </div>
+
+    <!-- Pinned to bottom via Sidebar Footer -->
+   <div class="sidebar-footer">
+    <a href="../../logout.php" class="signout-btn" onclick="return confirm('Are you sure you want to sign out?');">
+        <i class="fa-solid fa-arrow-right-from-bracket"></i> 
+        <span>Sign Out</span>
+    </a>
+</div>
 </nav>
 
-    <div class="main-content">
-        <header class="top-bar">
-            <div class="nav-title">Main Dashboard</div>
-            <div class="profile-section">
-                <div class="notification-wrapper" style="position: relative; margin-right: 20px; cursor: pointer;">
-                <a href="#" ><i class="fa-solid fa-bell fa-xl" style="color: var(--primary-orange);"></i></a>
-                </div>
-                <div class="user-info">
-                    <p><?php echo htmlspecialchars($firstname); ?></p>
-                    <span><?php echo htmlspecialchars($role); ?></span>
-                </div>
-                <i class="fa-solid fa-circle-user fa-2xl" style="color: var(--primary-orange);"></i>
-                <a href="/capstone/logout.php" class="logout-btn" onclick="return confirm('Are you sure you want to logout?');">
-                    <i class="fa-solid fa-right-from-bracket"></i> Logout
-                </a>
+<div class="main-content">
+    <header class="top-bar">
+        <div class="nav-title">Main Dashboard</div>
+        <div class="profile-section">
+            <div class="notification-wrapper">
+                <a href="#"><i class="fa-solid fa-bell fa-lg" style="color: var(--primary-orange);"></i></a>
             </div>
-        </header>
+            <div class="user-info">
+                <p><?php echo htmlspecialchars($firstname); ?></p>
+                <span><?php echo htmlspecialchars($role); ?></span>
+            </div>
+            <i class="fa-solid fa-circle-user fa-2xl" style="color: var(--primary-orange);"></i>
+            <!-- Logout removed from here as it is now in the sidebar -->
+        </div>
+    </header>
 
         <main class="content-area">
             <div class="page-header">
