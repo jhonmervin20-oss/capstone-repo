@@ -36,7 +36,6 @@ $total_employees = mysqli_fetch_assoc($emp_q)['total'] ?? 0;
         <div class="nav-section">Management</div>
         <a href="users.php" class="nav-item"><i class="fa-solid fa-user-shield"></i> User</a>
         <a href="manage_employee.php" class="nav-item"><i class="fa-solid fa-users-gear"></i> Employee</a>
-        <a href="#" class="nav-item"><i class="fa-solid fa-users"></i> Customer</a>
         <a href="#" class="nav-item"><i class="fa-solid fa-calendar-check"></i> Reservation</a>
         <a href="#" class="nav-item"><i class="fa-solid fa-cart-shopping"></i> POS</a>
         <a href="#" class="nav-item"><i class="fa-solid fa-boxes-stacked"></i> Inventory</a>

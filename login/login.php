@@ -35,7 +35,7 @@ $emp_result = mysqli_query($conn, $emp_query); // Corrected
             $_SESSION['role']         = $user['role']; 
             $_SESSION['is_logged_in'] = true;
 
-            header("Location: /capstone/dashboard/dashboard.php");
+            header("Location: /capstone/dashboard/admin/dashboard.php");
             exit();
         }
     }
