@@ -113,35 +113,74 @@ body {
 .nav-item i { width: 30px; font-size: 1.1rem; opacity: 0.8; color: var(--primary-orange); }
 
 /* --- MAIN LAYOUT & TOP BAR --- */
+/* --- MAIN LAYOUT & TOP BAR --- */
+/* --- MAIN LAYOUT & FIXED TOP BAR --- */
+/* --- MAIN LAYOUT --- */
 .main-content { 
     margin-left: 260px; 
     flex: 1; 
     display: flex; 
     flex-direction: column; 
-    width: calc(100% - 260px); 
-    /* Allows the main page content to scroll with the custom bar */
-    height: 100vh;
-    overflow-y: auto;
+    min-height: 100vh;
+    background-color: var(--primary-orange);
+    /* Allow the page to scroll, but the header stays fixed */
+    overflow-y: auto; 
 }
 
+/* --- THE FIXED TOP BAR --- */
 .top-bar { 
     height: 70px; 
     background: var(--dark-brown); 
     display: flex; 
     align-items: center; 
     justify-content: space-between; 
-    padding: 0 30px; 
-    box-shadow: 0 2px 10px rgba(0,0,0,0.03); 
-    position: sticky; 
+    padding: 0 30px;
+    
+    /* FIXING THE POSITION */
+    position: fixed; 
     top: 0; 
-    z-index: 10; 
+    left: 260px; /* Starts exactly where sidebar ends */
+    right: 0px;    /* Stretches to the right edge of the screen */
+    width: auto; 
+    
+    z-index: 1000; 
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15); 
 }
 
-.nav-title { font-weight: 800; color: var(--white); letter-spacing: 1px; }
+/* --- PREVENT CONTENT UNDERLAP --- */
+.content-area { 
+    padding: 30px; 
+    margin-top: 70px; /* IMPORTANT: This pushes your content down so it's not hidden under the bar */
+}
 
-.profile-section { display: flex; align-items: center; gap: 20px; }
+/* --- TOP BAR ELEMENTS --- */
+.nav-title { 
+    font-weight: 800; 
+    color: var(--white); 
+    letter-spacing: 1px; 
+    text-transform: uppercase;
+}
 
-.profile-dropdown { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.profile-section { 
+    display: flex; 
+    align-items: center; 
+    gap: 25px; 
+}
+
+.notification-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.notification-wrapper a {
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.notification-wrapper a:hover {
+    transform: scale(1.1);
+}
 
 .user-info { text-align: right; line-height: 1.2; }
 .user-info p { font-size: 0.9rem; font-weight: 700; color: var(--white); margin: 0; }
@@ -265,3 +304,346 @@ td { padding: 20px 25px; border-bottom: 1px solid #f8f8f8; font-size: 0.9rem; }
     max-height: 90vh; /* Safety for small screens */
     overflow-y: auto; /* Uses the orange scrollbar if form is long */
 }
+/* Header Search & Actions */
+.header-actions { display: flex; align-items: center; gap: 15px; }
+
+.search-box {
+    background: var(--dark-brown);
+    border: 1px solid var(--sidebar-hover);
+    padding: 10px 15px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.search-box input {
+    background: none; border: none; color: white; outline: none; width: 220px;
+}
+
+/* --- SEARCH ICON STYLING --- */
+.search-box i.fa-magnifying-glass {
+    color: var(--primary-orange); /* Uses your #d38b5d variable */
+    font-size: 0.9rem;
+    transition: var(--transition);
+}
+
+/* Optional: Make the icon glow slightly when you click the input */
+.search-box:focus-within i.fa-magnifying-glass {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 5px rgba(211, 139, 93, 0.5));
+}
+
+/* Ensure the input text doesn't look grayed out */
+#resSearch {
+    color: var(--white);
+    caret-color: var(--primary-orange); /* The blinking cursor will also be orange */
+}
+
+#resSearch::placeholder {
+    color: rgba(255, 255, 255, 0.4); /* Subtle white placeholder */
+}
+
+/* Section Labels */
+.section-label {
+    display: flex; align-items: center; gap: 12px;
+    margin: 30px 0 15px; padding-bottom: 8px;
+    border-bottom: 2px solid rgba(211, 139, 93, 0.15);
+    color: var(--primary-orange);
+    font-weight: 800; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1.5px;
+}
+
+.count-badge {
+    background: var(--sidebar-hover);
+    color: #8c7e7a; padding: 2px 10px; border-radius: 20px;
+    font-size: 0.7rem; margin-left: auto;
+}
+
+/* User Display Elements */
+.user-meta { display: flex; align-items: center; gap: 12px; }
+.avatar-sm {
+    width: 38px; height: 38px; background: var(--primary-orange);
+    color: white; border-radius: 50%; display: flex;
+    align-items: center; justify-content: center; font-weight: 800;
+}
+.sub-text { display: block; font-size: 0.75rem; color: #8c7e7a; margin-top: 2px; }
+
+/* Status Indicators */
+.status-dot { height: 8px; width: 8px; border-radius: 50%; }
+.status-dot.active { background: #22c55e; box-shadow: 0 0 8px #22c55e; }
+.status-dot.inactive { background: #ef4444; }
+
+.badge.role {
+    background: var(--sidebar-hover); color: var(--primary-orange);
+    padding: 4px 12px; border-radius: 4px; font-size: 0.75rem; font-weight: 700;
+}
+
+/* Action Buttons */
+.action-icon {
+    background: none; border: none; padding: 10px; cursor: pointer;
+    color: #8c7e7a; transition: 0.3s; font-size: 1.1rem;
+}
+.action-icon.edit:hover { color: var(--primary-orange); transform: scale(1.1); }
+.action-icon.delete:hover { color: #ff6b6b; transform: scale(1.1); }
+/* Modal Styling */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(4px);
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 500px;
+    max-width: 90%;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.close-modal {
+    background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #8c7e7a;
+}
+
+/* Form Styling */
+.form-group { margin-bottom: 15px; }
+.form-group label {
+    display: block; font-size: 0.8rem; font-weight: 700; 
+    color: #8c7e7a; margin-bottom: 5px; text-transform: uppercase;
+}
+
+.form-group input, .form-group select {
+    width: 100%; padding: 12px; border: 1px solid #ddd;
+    border-radius: 8px; outline: none; transition: 0.3s;
+}
+
+.form-group input:focus { border-color: var(--primary-orange); }
+
+/* Modal Buttons */
+.modal-footer {
+    display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;
+}
+
+.btn-cancel {
+    padding: 10px 20px; background: #eee; border: none;
+    border-radius: 6px; cursor: pointer; font-weight: 600;
+}
+
+.btn-save {
+    padding: 10px 20px; background: var(--primary-orange);
+    color: white; border: none; border-radius: 6px;
+    cursor: pointer; font-weight: 600;
+}
+
+/* Sidebar Alignment Fix for Sign Out */
+.sidebar-footer {
+    margin-top: auto;
+    padding: 20px 0;
+}
+
+.signout-btn {
+    display: flex;
+    align-items: center;
+    padding: 12px 25px;
+    text-decoration: none;
+    color: var(--text-light);
+    transition: 0.3s;
+}
+
+.signout-btn i {
+    width: 30px;
+    color: var(--primary-orange);
+}
+
+/* Category Badges */
+.badge.role {
+    background: rgba(211, 139, 93, 0.1);
+    color: var(--primary-orange);
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+/* Modal and Form styling */
+.modal {
+    display: none; position: fixed; z-index: 999; left: 0; top: 0;
+    width: 100%; height: 100%; background: rgba(0,0,0,0.5);
+    align-items: center; justify-content: center;
+}
+
+.modal-content {
+    background: #fff; padding: 25px; border-radius: 12px;
+    width: 450px; box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 5px; color: #555; }
+.form-group input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; }
+
+.btn-save { background: var(--primary-orange); color: white; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; }
+.btn-cancel { background: #eee; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; margin-right: 10px; }
+
+/* Table Image Styling */
+.table-img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 2px solid var(--primary-orange);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Category Badge */
+.badge.category {
+    background: rgba(211, 139, 93, 0.15);
+    color: var(--primary-orange);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Price Tag */
+.price-tag {
+    color: var(--dark-brown);
+    font-size: 1.1rem;
+}
+
+/* Modern Form Inside Modal */
+.modern-form .form-group {
+    margin-bottom: 20px;
+}
+
+.modern-form label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #8c7e7a;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.modern-form input, 
+.modern-form textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fdfdfd;
+}
+
+/* Status Cell */
+.status-cell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Reservation Badges */
+.badge.guest-count {
+    background: #f0f0f0;
+    color: var(--dark-brown);
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+/* Status Dots for Reservations */
+.status-dot.pending { background: #f1c40f; box-shadow: 0 0 8px #f1c40f; }
+.status-dot.confirmed { background: #2ecc71; box-shadow: 0 0 8px #2ecc71; }
+.status-dot.cancelled { background: #e74c3c; box-shadow: 0 0 8px #e74c3c; }
+.status-dot.completed { background: #3498db; }
+
+/* Quick Action Buttons */
+.action-icon.approve { color: #2ecc71; }
+.action-icon.cancel { color: #e74c3c; }
+.action-icon.approve:hover, .action-icon.cancel:hover { transform: scale(1.2); }
+
+/* Guest Badge Styling */
+.guest-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #f0f0f0;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: var(--dark-brown);
+}
+
+/* Status Dots */
+.status-dot.pending { background: #ff9f43; box-shadow: 0 0 8px #ff9f43; }
+.status-dot.confirmed { background: #28c76f; box-shadow: 0 0 8px #28c76f; }
+.status-dot.cancelled { background: #ea5455; box-shadow: 0 0 8px #ea5455; }
+
+/* Rounded Icon Buttons for Actions */
+.btn-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.3s;
+    color: white;
+}
+.btn-icon.check { background: #28c76f; }
+.btn-icon.xmark { background: #ea5455; }
+.btn-icon:hover { transform: translateY(-2px); opacity: 0.9; }
+
+/* Sub-text for contact info */
+.sub-text {
+    font-size: 0.8rem;
+    color: #8c7e7a;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+/* Schedule Tags */
+.schedule-block { display: flex; gap: 5px; }
+.date-tag, .time-tag {
+    padding: 5px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 700;
+}
+.date-tag { background: rgba(211, 139, 93, 0.1); color: var(--primary-orange); }
+.time-tag { background: #f0f0f0; color: #555; }
+
+/* Pax Badge */
+.guest-pax { font-size: 0.85rem; color: var(--dark-brown); border: 1px solid #ddd; padding: 4px 10px; border-radius: 15px; }
+
+/* Status Logic */
+.status-dot.completed { background: #3498db; box-shadow: 0 0 8px #3498db; }
+.status-text { font-size: 0.85rem; font-weight: 700; color: var(--dark-brown); }
+
+/* Circular Action Buttons */
+.btn-circle {
+    width: 34px; height: 34px; border-radius: 50%; border: none;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: 0.3s; color: white;
+}
+.btn-circle.approve { background: #28c76f; }
+.btn-circle.decline { background: #ea5455; }
+.btn-circle.complete { background: #3498db; }
+.btn-circle.delete { background: none; color: #8c7e7a; border: 1px solid #ddd; }
+.btn-circle.delete:hover { background: #ea5455; color: white; border-color: #ea5455; }
+.btn-circle:hover { transform: scale(1.1); }
