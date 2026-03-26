@@ -108,7 +108,7 @@
             display: flex;
             align-items: center;
             padding: 0 10%; 
-            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.5)), url('/opo_system/assets/images/bg.jpg') no-repeat center center/cover;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.5)), url('/capstone/assets/bg.jpg') no-repeat center center/cover;
             position: relative;
         }
 
@@ -271,7 +271,7 @@
     <nav>
         <div class="brand-container">
             <a href="index.php">
-                <img src="/opo_system/assets/images/logo.png" alt="OPO Logo" class="nav-logo">
+                <img src="assets/logo.png" alt="OPO Logo" class="nav-logo">
             </a>
             <span class="brand-subtitle">Our Pinoy Original</span>
         </div>
@@ -331,7 +331,7 @@
                 <img src="/opo_system/assets/images/logo.png" alt="OPO Logo">
                 <div class="info-text">
                     <strong>OPO! Filipino Comfort Food</strong>
-                    <small><i class="fa-regular fa-clock"></i> 09:00 PM — 11:00 PM Daily</small>
+                    <small><i class="fa-regular fa-clock"></i> 09:00 AM — 11:00 PM Daily</small>
                 </div>
             </div>
             
@@ -379,7 +379,7 @@
                 <h4 style="color: var(--primary-orange); margin-bottom: 25px; font-family: 'Lexend'; font-size: 0.9rem; letter-spacing: 2px;">RESERVATIONS</h4>
                 <p style="font-size: 0.9rem; color: #888; line-height: 2;">
                     Monday - Sunday<br>
-                    12:00 PM - 11:00 PM<br>
+                    09:00 AM - 11:00 PM<br>
                     <span style="color: var(--text-light);">+63 (049) 502 0000</span>
                 </p>
             </div>

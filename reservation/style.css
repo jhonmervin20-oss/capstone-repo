@@ -1,0 +1,81 @@
+:root {
+    --dark-brown: #2a2421;
+    --primary-orange: #d38b5d;
+    --bg-light: #f8f9fa;
+    --white: #ffffff;
+}
+
+body { background-color: var(--primary-orange); font-family: 'Segoe UI', sans-serif; margin: 0; }
+.container { max-width: 1000px; margin: 40px auto; padding: 20px; }
+
+/* --- SIGN OUT BUTTON DESIGN --- */
+.signout-btn {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    background-color: var(--dark-brown);
+    color: var(--primary-orange);
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+    z-index: 999;
+}
+
+.signout-btn i {
+    font-size: 1.1rem;
+}
+
+.signout-btn span {
+    color: white;
+}
+
+.signout-btn:hover {
+    transform: translateY(-5px);
+    background-color: #ff4d4d; /* Soft red on hover to indicate exit */
+}
+
+.signout-btn:hover span, 
+.signout-btn:hover i {
+    color: white;
+}
+
+/* Adjust layout for the button if on mobile */
+@media (max-width: 768px) {
+    .signout-btn {
+        bottom: 20px;
+        left: 20px;
+        padding: 10px 15px;
+    }
+    .signout-btn span {
+        display: none; /* Icon only on small screens */
+    }
+}
+
+/* Banner */
+.welcome-banner {
+    background: linear-gradient(135deg, var(--dark-brown) 0%, #453a35 100%);
+    color: white; padding: 40px; border-radius: 20px;
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* Tracking Cards */
+.res-card {
+    background: white; border-radius: 12px; padding: 20px;
+    margin-bottom: 15px; display: flex; justify-content: space-between;
+    align-items: center; border-left: 5px solid var(--primary-orange);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+}
+
+.status-pill { padding: 5px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; background: #d1e7dd; color: #0f5132; }
+
+/* Modal */
+.modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); align-items: center; justify-content: center; z-index: 1000; }
+.modal-content { background: white; width: 400px; border-radius: 20px; overflow: hidden; }
