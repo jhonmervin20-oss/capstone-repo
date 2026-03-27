@@ -1,3 +1,17 @@
+<?php
+/* --- 1. DATABASE LOGIC --- */
+include "connection.php"; 
+
+// Fetch the 3 latest 4-5 star reviews for a premium look
+$query = "SELECT r.comment, r.rating, c.firstname, res.branch 
+          FROM review_tbl r
+          JOIN reservation_tbl res ON r.reservation_id = res.reservation_id
+          JOIN customer_tbl c ON res.customer_id = c.customer_id
+          WHERE r.rating >= 4
+          ORDER BY r.review_id DESC LIMIT 3"; 
+
+$reviews_result = mysqli_query($conn, $query);
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -182,6 +196,38 @@
             font-size: 1rem;
         }
 
+        /* --- REVIEWS SECTION STYLES --- */
+        .reviews-section {
+            padding: 100px 10%;
+            background: #110f0e;
+            text-align: center;
+        }
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .review-card { 
+            background: rgba(255, 255, 255, 0.03);
+            padding: 40px;
+            border-radius: 20px; 
+            border: 1px solid rgba(211, 139, 93, 0.1);
+            text-align: left;
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        .review-card:hover {
+            background: rgba(211, 139, 93, 0.05);
+            transform: translateY(-10px);
+            border-color: var(--primary-orange);
+        }
+        .review-stars { color: var(--primary-orange); margin-bottom: 15px; display: flex; gap: 5px; }
+        .review-content { color: rgba(255, 255, 255, 0.7); font-style: italic; margin-bottom: 20px; }
+        .reviewer-info h4 { font-family: 'Lexend'; font-size: 1.1rem; color: var(--text-light); }
+        .reviewer-info span { font-size: 0.8rem; color: var(--primary-orange); text-transform: uppercase; letter-spacing: 1px; }
+
         /* --- Location Section --- */
         .location-section {
             padding: 100px 8%;
@@ -278,10 +324,11 @@
 
         <ul class="nav-links">
             <li><a href="#">Home</a></li>
-            <li><a href="#about">Our Story</a></li>
+            <li><a href="#about">About us</a></li>
             <li><a href="#location">Location</a></li>
             <li><a href="#">Menu</a></li>
             <li><a href="#">Contact</a></li>
+            <li><a href="#reviews">Reviews</a></li>
             <li><a href="login//login_register.php" class="login-btn">Login</a></li>
         </ul>
     </nav>
@@ -321,6 +368,8 @@
         </div>
     </section>
 
+    <!-- DYNAMIC REVIEWS SECTION (Added) -->
+
    <section class="location-section" id="location">
         <span class="hero-label">Find the Heart of Calamba</span>
         <h2 style="font-family: 'Lexend'; font-size: 2.5rem; margin-bottom: 10px;">Visit Our Flagship</h2>
@@ -328,7 +377,7 @@
         
         <div class="map-container">
             <div class="map-tag">
-                <img src="/opo_system/assets/images/logo.png" alt="OPO Logo">
+                <img src="assets/logo.png" alt="OPO Logo">
                 <div class="info-text">
                     <strong>OPO! Filipino Comfort Food</strong>
                     <small><i class="fa-regular fa-clock"></i> 09:00 AM — 11:00 PM Daily</small>
@@ -343,11 +392,38 @@
             </iframe>
         </div>
     </section>
-
+   
+     <section class="reviews-section" id="reviews">
+        <span class="hero-label">Guest Experiences</span>
+        <h2 style="font-family: 'Lexend'; font-size: 2.5rem;">Your Review Matters</h2>
+        
+        <div class="reviews-grid">
+            <?php if ($reviews_result && mysqli_num_rows($reviews_result) > 0): ?>
+                <?php while($row = mysqli_fetch_assoc($reviews_result)): ?>
+                    <div class="review-card">
+                        <div class="review-stars">
+                            <?php 
+                            for($i = 1; $i <= 5; $i++) {
+                                echo ($i <= $row['rating']) ? '<i class="fa-solid fa-star"></i>' : '<i class="fa-regular fa-star"></i>';
+                            }
+                            ?>
+                        </div>
+                        <p class="review-content">"<?php echo htmlspecialchars($row['comment']); ?>"</p>
+                        <div class="reviewer-info">
+                            <h4><?php echo htmlspecialchars($row['firstname']); ?></h4>
+                            <span>Visited <?php echo htmlspecialchars($row['branch']); ?> Branch</span>
+                        </div>
+                    </div>
+                <?php endwhile; ?>
+            <?php else: ?>
+                <p style="grid-column: 1/-1; color: #555;">Fine dining experiences and guest feedback coming soon.</p>
+            <?php endif; ?>
+        </div>
+    </section>
     <footer>
         <div class="footer-grid">
             <div>
-                <img src="/opo_system/assets/images/logo.png" style="height: 50px; filter: invert(1); margin-bottom: 25px;">
+                <img src="assets/logo.png" style="height: 50px; filter: invert(1); margin-bottom: 25px;">
                 <p style="font-size: 0.9rem; color: #777; max-width: 350px; margin-bottom: 30px;">
                     Celebrating Filipino heritage through curated comfort foods and the timeless spirit of "Our Pinoy Original" hospitality.
                 </p>
@@ -407,7 +483,8 @@
                 });
             }, { threshold: 0.1 });
 
-            document.querySelectorAll('.philosophy-text, .location-section').forEach(section => {
+            // Watch these elements for reveal
+            document.querySelectorAll('.philosophy-text, .location-section, .review-card').forEach(section => {
                 section.style.opacity = "0";
                 section.style.transform = "translateY(30px)";
                 section.style.transition = "var(--transition)";

@@ -13,6 +13,8 @@ if (!isset($_SESSION['pending_reservation'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
     <title>Payment Method | OPO! Filipino Comfort Food</title>
     <style>
         :root {
@@ -203,7 +205,7 @@ if (!isset($_SESSION['pending_reservation'])) {
 </head>
 <body>
 
-<a href="/capstone/index.php" class="back-btn">
+<a href="reservation.php" class="back-btn">
     <i data-lucide="chevron-left"></i>
     <span>Back</span> </a>
 
