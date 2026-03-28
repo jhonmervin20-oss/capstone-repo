@@ -372,7 +372,7 @@ $reviews_result = mysqli_query($conn, $query);
 
    <section class="location-section" id="location">
         <span class="hero-label">Find the Heart of Calamba</span>
-        <h2 style="font-family: 'Lexend'; font-size: 2.5rem; margin-bottom: 10px;">Visit Our Flagship</h2>
+        <h2 style="font-family: 'Lexend'; font-size: 2.5rem; margin-bottom: 10px;">Visit Our Main Branch</h2>
         <p style="color: #888;">19 San Juan Rd, Brgy. Real, Calamba City, Laguna 4027</p>
         
         <div class="map-container">

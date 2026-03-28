@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Mar 26, 2026 at 05:44 PM
+-- Generation Time: Mar 28, 2026 at 08:24 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -133,7 +133,31 @@ CREATE TABLE `reservation_tbl` (
 --
 
 INSERT INTO `reservation_tbl` (`reservation_id`, `customer_id`, `branch`, `reservation_date`, `reservation_time`, `number_of_guests`, `payment_method`, `advance_order`, `table_number`, `status`) VALUES
-(8, 1, 'Main', '2026-03-27', '13:56:00', 2, 'On-site', NULL, NULL, 'Pending');
+(8, 1, 'Main', '2026-03-27', '13:56:00', 2, 'On-site', NULL, NULL, 'Completed'),
+(9, 1, 'Main', '2026-03-27', '15:47:00', 4, 'On-site', NULL, NULL, 'Completed');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `review_tbl`
+--
+
+CREATE TABLE `review_tbl` (
+  `review_id` int(11) NOT NULL,
+  `reservation_id` int(11) NOT NULL,
+  `customer_id` int(11) NOT NULL,
+  `rating` int(11) NOT NULL CHECK (`rating` >= 1 and `rating` <= 5),
+  `comment` text DEFAULT NULL,
+  `review_date` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `review_tbl`
+--
+
+INSERT INTO `review_tbl` (`review_id`, `reservation_id`, `customer_id`, `rating`, `comment`, `review_date`) VALUES
+(1, 8, 1, 5, 'sarapp ng tindera', '2026-03-27 03:59:09'),
+(5, 9, 1, 4, 'okay na', '2026-03-27 04:25:02');
 
 -- --------------------------------------------------------
 
@@ -156,7 +180,8 @@ CREATE TABLE `schedule_tbl` (
 
 INSERT INTO `schedule_tbl` (`schedule_id`, `employee_id`, `work_date`, `shift_start`, `shift_end`, `notes`) VALUES
 (4, 5, '2026-03-26', '09:00:00', '22:00:00', NULL),
-(5, 5, '2026-03-27', '09:00:00', '22:00:00', NULL);
+(5, 5, '2026-03-27', '09:00:00', '22:00:00', NULL),
+(7, 6, '2026-04-01', '10:00:00', '22:00:00', 'hhaha');
 
 --
 -- Indexes for dumped tables
@@ -199,6 +224,14 @@ ALTER TABLE `reservation_tbl`
   ADD KEY `customer_id` (`customer_id`);
 
 --
+-- Indexes for table `review_tbl`
+--
+ALTER TABLE `review_tbl`
+  ADD PRIMARY KEY (`review_id`),
+  ADD KEY `reservation_id` (`reservation_id`),
+  ADD KEY `customer_id` (`customer_id`);
+
+--
 -- Indexes for table `schedule_tbl`
 --
 ALTER TABLE `schedule_tbl`
@@ -237,13 +270,19 @@ ALTER TABLE `payroll_tbl`
 -- AUTO_INCREMENT for table `reservation_tbl`
 --
 ALTER TABLE `reservation_tbl`
-  MODIFY `reservation_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `reservation_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+
+--
+-- AUTO_INCREMENT for table `review_tbl`
+--
+ALTER TABLE `review_tbl`
+  MODIFY `review_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `schedule_tbl`
 --
 ALTER TABLE `schedule_tbl`
-  MODIFY `schedule_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `schedule_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- Constraints for dumped tables
@@ -260,6 +299,13 @@ ALTER TABLE `payroll_tbl`
 --
 ALTER TABLE `reservation_tbl`
   ADD CONSTRAINT `reservation_tbl_ibfk_1` FOREIGN KEY (`customer_id`) REFERENCES `customer_tbl` (`customer_id`) ON DELETE CASCADE;
+
+--
+-- Constraints for table `review_tbl`
+--
+ALTER TABLE `review_tbl`
+  ADD CONSTRAINT `review_tbl_ibfk_1` FOREIGN KEY (`reservation_id`) REFERENCES `reservation_tbl` (`reservation_id`),
+  ADD CONSTRAINT `review_tbl_ibfk_2` FOREIGN KEY (`customer_id`) REFERENCES `customer_tbl` (`customer_id`);
 
 --
 -- Constraints for table `schedule_tbl`

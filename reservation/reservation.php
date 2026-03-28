@@ -232,7 +232,7 @@ $calendar_json = json_encode($calendar_events);
     <header class="welcome-header glass-card">
         <div>
             <h2 style="margin: 0;font-family: 'Lexend', sans-serif;">Welcome, <?php echo htmlspecialchars($firstname); ?>!</h2>
-            <p style="margin: 0; color: #666; font-size: 0.9rem;">Manage your table bookings and dining history.</p>
+            <p style="margin: 0; color: #666; font-size: 0.9rem;">Manage your bookings and dining history.</p>
         </div>
         <button class="btn-prime" onclick="openBookingModal()">
             <i class="fa-solid fa-plus-circle"></i> NEW RESERVATION
@@ -291,8 +291,8 @@ $calendar_json = json_encode($calendar_events);
             <div class="form-group" style="margin-bottom:15px;">
                 <label style="display:block; margin-bottom:5px; font-weight:600;">Branch Location</label>
                 <select name="branch" class="form-control" required>
-                    <option value="Main">Main Branch - Manila</option>
-                    <option value="Express">Express Branch - Taguig</option>
+                    <option value="Main">Main Branch</option>
+                    <option value="Express">Express Branch</option>
                 </select>
             </div>
             <div style="display: flex; gap: 15px; margin-bottom:15px;">
